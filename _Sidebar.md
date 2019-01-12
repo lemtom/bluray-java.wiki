@@ -1,4 +1,4 @@
-* [[Getting a BD J Platform Definition|Getting a BD-J Platform Definition]]
+* [[Getting a BD-J Platform Definition]]
 * [[Literature]]
 
 ***
