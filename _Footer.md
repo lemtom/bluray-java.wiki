@@ -1,0 +1,1 @@
+“Blu-ray Disc”, “Blu-ray” and “Blu-ray Disc” logo are trademarks of the [Blu-ray Disc Association](http://www.blu-raydisc.com/en/index.aspx).
