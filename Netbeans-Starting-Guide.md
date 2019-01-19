@@ -14,3 +14,6 @@ In order for the free software VLC to be able to play Blu-Ray, you require libbl
 Paste the contents of [this directory](https://github.com/lemtom/bluray-java/tree/master/sample-video) in the ``/dist/DiscImage/BDMV/`` directory of your project.
 
 Finally, replace the ``HelloTVXlet.java`` with [this file](https://github.com/lemtom/bluray-java/blob/master/nb-plugin/HelloTVXlet.java).
+
+You should see this in VLC when you run the project:
+[[/images/nbpscreen.png]] 
