@@ -1,4 +1,4 @@
-In 2008, a kind soul created a BD-J plugin for Netbeans. [You can download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype). 
+In 2008, Chihiro Saito, a developer for Sun Microsystems, created a BD-J plugin for Netbeans. [You can download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype). 
 
 With some minor tweaks, it can be used today. It takes care of a lot of stuff for you.
 
