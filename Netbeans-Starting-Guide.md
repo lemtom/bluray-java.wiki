@@ -1,3 +1,4 @@
+## Initial set-up
 In 2008, Chihiro Saito, a developer for Sun Microsystems, created a BD-J plugin for Netbeans. [You can download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype). 
 
 With some minor tweaks, it can be used today. It takes care of a lot of stuff for you.
@@ -5,7 +6,7 @@ With some minor tweaks, it can be used today. It takes care of a lot of stuff fo
 Some essential tools apparently got reorganized during the move from Java 7 to Java 8. You will need to have JDK7 or earlier somewhere on your computer. I have edited the [Ant build.xml to use VLC and take this into account](https://github.com/lemtom/bluray-java/blob/master/nb-plugin/build.xml).
 
 You need to fill in the location of your JDK7 or earlier here:
-```java
+```xml
  <property name="OldJavaLocation" value=" "/>
 ```
 
@@ -17,3 +18,59 @@ Finally, replace the ``HelloTVXlet.java`` with [this file](https://github.com/le
 
 You should see this in VLC when you run the project:
 [[/images/nbpscreen.png]] 
+
+## User input
+
+VLC unfortunately only recognizes a few of the many buttons you would find on a typical Blu-Ray Player remote. That's why we're going to focus on the arrow keys and the enter key for now.
+
+First you need to make your Xlet implement ``UserEventListener``.
+
+Add the following to your ``initXlet()``:
+```java
+        UserEventRepository repository = new UserEventRepository("Repository");
+        repository.addAllArrowKeys();
+        repository.addKey(HRcEvent.VK_ENTER);
+        EventManager.getInstance().addUserEventListener((UserEventListener) this, repository);
+```
+
+Then add the ``userEventReceived`` method to your Xlet.
+```java
+    public void userEventReceived(UserEvent e) {
+        //The magic happens here.
+    }
+```
+
+An example implementation expects the Xlet to have a member variable ```private int counter = 0```. We will increment and decrement this counter with the left and right arrow keys, and redraw the gui in a different color depending on this counter.
+```java
+    public void userEventReceived(UserEvent e) {
+        if (e.getCode() == HRcEvent.VK_LEFT) {
+            counter -= 20;
+        } else if (e.getCode() == HRcEvent.VK_RIGHT) {
+            counter += 20;
+        }
+        if (counter > 250 || counter < 0) {
+            counter = 0;
+        }
+        scene.remove(gui);
+
+        gui = new Container() {
+
+            public void paint(Graphics graphics) {
+                graphics.setFont(font);
+                graphics.setColor(new Color(120, 120, counter));
+                graphics.fillRect(150, 150, getWidth() - 300, getHeight() - 300);
+                graphics.setColor(new Color(200, 200, 200));
+                int message_width = graphics.getFontMetrics().stringWidth(message);
+                graphics.drawString(message, (getWidth() - message_width) / 2, 500);
+            }
+
+        };
+
+        scene.add(gui, BorderLayout.CENTER);
+        gui.setSize(1920, 1080);  // BD screen size
+        scene.add(gui, BorderLayout.CENTER);
+
+        scene.validate();
+
+    }
+```
