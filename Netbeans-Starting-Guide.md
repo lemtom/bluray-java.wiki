@@ -1,5 +1,5 @@
 ## Initial set-up
-In 2008, Chihiro Saito, a developer for Sun Microsystems, created a BD-J plugin for Netbeans. [You can download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype). 
+In 2008, Chihiro Saito, a developer for Sun Microsystems, created a BD-J plugin for Netbeans. [You could previously download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype), but the old Plugins site has been deleted. Add the 6.0 update repository from [https://cwiki.apache.org/confluence/display/NETBEANS/Where+to+download+plugins+for+NetBeans+10.0+and+earlier](here) and install the BDProjectType plugin. Might require this as a dependency: https://stackoverflow.com/a/68306853 At the moment it can't install anything.
 
 With some minor tweaks, it can be used today. It takes care of a lot of stuff for you.
 
