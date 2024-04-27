@@ -1,7 +1,9 @@
-## Initial set-up
-In 2008, Chihiro Saito, a developer for Sun Microsystems, created a BD-J plugin for Netbeans. [You could previously download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype), but the old Plugins site has been deleted. Add the 6.0 update repository from [https://cwiki.apache.org/confluence/display/NETBEANS/Where+to+download+plugins+for+NetBeans+10.0+and+earlier](here) and install the BDProjectType plugin. Might require this as a dependency: https://stackoverflow.com/a/68306853 At the moment it can't install anything.
+## Old initial set-up
+In 2008, Chihiro Saito, a developer for Sun Microsystems, created a BD-J plugin for Netbeans. [You could previously download it here](http://plugins.netbeans.org/plugin/7949/bdprojecttype), but the old Plugins site has been deleted. With some minor tweaks, it could be used today and took care of a lot of stuff for you.
 
-With some minor tweaks, it can be used today. It takes care of a lot of stuff for you.
+I have not been able to get the plug-in working again, but I was able to transfer the example project I created to IntelliJ, and have been using its ant file to work with.
+
+### Fixing the ant file
 
 Some essential tools apparently got reorganized during the move from Java 7 to Java 8. You will need to have JDK7 or earlier somewhere on your computer. I have edited the [Ant build.xml to use VLC and take this into account](https://github.com/lemtom/bluray-java/blob/master/nb-plugin/build.xml).
 
@@ -73,4 +75,24 @@ An example implementation expects the Xlet to have a member variable ```private 
         scene.validate();
 
     }
+```
+
+## Displaying images
+This won't work:
+```java
+                Image img = Toolkit.getDefaultToolkit().getImage(getClass().getResource("/randomimage.png"));
+                graphics.drawImage(img,150, 150, null);
+```
+Toolkit is threaded. I've been spoiled by modern Java, so I didn't really get that. But it was fortunately explained to me by [our Japanese predecessors](https://yun.cup.com/bdj004.html).
+
+```java
+                Image img = Toolkit.getDefaultToolkit().getImage(getClass().getResource("/randomimage.png"));
+                MediaTracker tracker= new MediaTracker(this);
+                tracker.addImage(img, 0);
+                try{
+                    tracker.waitForAll();
+                }
+                catch (Exception e){
+                }
+                graphics.drawImage(img,150, 150, null);
 ```
